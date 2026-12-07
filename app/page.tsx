@@ -378,19 +378,6 @@ export default function Home() {
         <div className="hero-grid" />
         <SwarmCursor
           className="site-swarm-cursor"
-          count={36}
-          size={2.2}
-          spread={84}
-          speed={0.9}
-          swirl={0.55}
-          tail={0.42}
-          trail={0.5}
-          wander={0.45}
-          depth={0.62}
-          color="#b8efff"
-          accentColor="#63dfff"
-          clickEffect="none"
-          idle="roam"
           aria-hidden="true"
         />
         <header className="site-nav shell-width">
