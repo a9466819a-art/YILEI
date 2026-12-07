@@ -27,6 +27,10 @@ if (!response.ok) {
 
 let html = await response.text();
 html = html.replace(/(\b(?:src|href)=["'])\/(?!\/)/g, `$1${basePath}/`);
+html = html.replace(
+  /(["'(])\/(assets\/|optimized\/|projects\/|contact\/|(?:favicon|file|globe|window)\.svg)/g,
+  `$1${basePath}/$2`,
+);
 
 await rm(staticDirectory, { recursive: true, force: true });
 await mkdir(staticDirectory, { recursive: true });
