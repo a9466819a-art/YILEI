@@ -378,7 +378,7 @@ export default function Home() {
         <div className="hero-grid" />
         <SwarmCursor
           className="site-swarm-cursor"
-          count={520}
+          count={36}
           size={2.2}
           spread={84}
           speed={0.9}
