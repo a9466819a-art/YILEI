@@ -376,10 +376,6 @@ export default function Home() {
         </video>
         <div className="hero-shade" />
         <div className="hero-grid" />
-        <SwarmCursor
-          className="site-swarm-cursor"
-          aria-hidden="true"
-        />
         <header className="site-nav shell-width">
           <a href="#top" className="wordmark" aria-label="易磊主页">
             <span className="wordmark-symbol">易/</span>
