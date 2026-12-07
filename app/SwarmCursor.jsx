@@ -1,7 +1,5 @@
 'use client';
 
-import './SwarmCursor.css';
-
 const SwarmCursor = ({ className = '', style, children, ...rest }) => (
   <div className={`swarm-cursor${className ? ` ${className}` : ''}`} style={style} {...rest}>
     <span className="swarm-cursor-glow" aria-hidden="true" />
