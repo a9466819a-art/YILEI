@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 
 const siteBasePath =
   typeof window !== "undefined" && window.location.pathname.startsWith("/YILEI")
@@ -547,17 +546,15 @@ export default function Home() {
               <article className="project-work-card" key={`${activeCategory.number}-${activeWork.number}`}>
                 <div className={`project-work-media${activeWork.image ? " has-image" : ""}`}>
                   {activeWork.image ? (
-                    <Image
+                    <img
                       src={siteAssetPath(activeWork.image)}
                       alt={`${activeWork.subtitle ?? activeWork.title} 项目海报`}
                       width={1100}
                       height={1512}
                       sizes="(max-width: 900px) calc(100vw - 64px), 52vw"
-                      quality={76}
                       loading="lazy"
                       decoding="async"
                       fetchPriority="low"
-                      unoptimized
                     />
                   ) : (
                     <span>作品图待补充</span>
@@ -637,16 +634,14 @@ export default function Home() {
             </div>
             <div className="contact-qr-card">
               <div className="contact-qr-frame">
-                <Image
+                <img
                   src={siteAssetPath("/optimized/contact-wechat-qr.webp")}
                   alt="微信二维码"
                   width={128}
                   height={128}
                   sizes="128px"
-                  quality={70}
                   loading="lazy"
                   decoding="async"
-                  unoptimized
                 />
               </div>
               <span>扫码添加微信</span>
