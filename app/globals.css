@@ -669,6 +669,22 @@ button:hover .arrow {
   letter-spacing: 0.08em;
 }
 
+.data-row .team-experience-stat {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.data-row .team-experience-stat strong {
+  font-size: clamp(1.45rem, 2.5vw, 2.5rem);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.data-row .team-experience-stat span {
+  line-height: 1.5;
+}
+
 .small-unit {
   margin-left: 2px;
   color: var(--muted-dark);
