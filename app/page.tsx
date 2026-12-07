@@ -389,7 +389,7 @@ export default function Home() {
           depth={0.62}
           color="#b8efff"
           accentColor="#63dfff"
-          clickEffect="burst"
+          clickEffect="none"
           idle="roam"
           aria-hidden="true"
         />
