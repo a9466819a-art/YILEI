@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SwarmCursor from "./SwarmCursor";
 
 const siteBasePath =
   typeof window !== "undefined" && window.location.pathname.startsWith("/YILEI")
@@ -375,6 +376,23 @@ export default function Home() {
         </video>
         <div className="hero-shade" />
         <div className="hero-grid" />
+        <SwarmCursor
+          className="site-swarm-cursor"
+          count={520}
+          size={2.2}
+          spread={84}
+          speed={0.9}
+          swirl={0.55}
+          tail={0.42}
+          trail={0.5}
+          wander={0.45}
+          depth={0.62}
+          color="#b8efff"
+          accentColor="#63dfff"
+          clickEffect="burst"
+          idle="roam"
+          aria-hidden="true"
+        />
         <header className="site-nav shell-width">
           <a href="#top" className="wordmark" aria-label="易磊主页">
             <span className="wordmark-symbol">易/</span>
