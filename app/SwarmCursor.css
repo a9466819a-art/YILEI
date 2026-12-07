@@ -3,18 +3,50 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  pointer-events: none;
 }
 
-.swarm-cursor-particle {
+.swarm-cursor-glow,
+.swarm-cursor-drift {
   position: absolute;
-  top: 0;
-  left: 0;
   display: block;
-  width: 2px;
-  height: 2px;
   pointer-events: none;
-  transform: translate3d(-100px, -100px, 0);
-  transform-origin: center;
+}
+
+.swarm-cursor-glow {
+  inset: 7% 12%;
+  opacity: 0.58;
+  background:
+    radial-gradient(circle at 18% 36%, rgba(184, 239, 255, 0.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 33% 58%, rgba(99, 223, 255, 0.75) 0 1.4px, transparent 3px),
+    radial-gradient(circle at 50% 44%, rgba(184, 239, 255, 0.85) 0 1px, transparent 2px),
+    radial-gradient(circle at 68% 61%, rgba(99, 223, 255, 0.7) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 84% 31%, rgba(184, 239, 255, 0.78) 0 1px, transparent 2px),
+    radial-gradient(circle at 77% 78%, rgba(99, 223, 255, 0.55) 0 1px, transparent 2px);
+  filter: blur(0.2px);
+  animation: swarmCursorDrift 11s ease-in-out infinite alternate;
+}
+
+.swarm-cursor-drift {
+  width: 42%;
+  height: 42%;
+  border: 1px solid rgba(157, 233, 255, 0.16);
+  border-radius: 50%;
+  filter: blur(0.2px);
+}
+
+.swarm-cursor-drift-one {
+  top: 21%;
+  left: 21%;
+  transform: rotate(-18deg) scaleX(1.5);
+  animation: swarmCursorOrbitOne 13s linear infinite;
+}
+
+.swarm-cursor-drift-two {
+  right: 16%;
+  bottom: 19%;
+  transform: rotate(22deg) scaleX(1.35);
+  animation: swarmCursorOrbitTwo 17s linear infinite reverse;
 }
 
 .swarm-cursor-content {
@@ -23,4 +55,18 @@
   height: 100%;
 }
 
+@keyframes swarmCursorDrift {
+  from { transform: translate3d(-2%, 1%, 0) scale(0.98); }
+  to { transform: translate3d(2%, -2%, 0) scale(1.04); }
+}
+
+@keyframes swarmCursorOrbitOne {
+  from { transform: rotate(-18deg) scaleX(1.5) translate3d(-2%, 0, 0); }
+  to { transform: rotate(342deg) scaleX(1.5) translate3d(2%, 2%, 0); }
+}
+
+@keyframes swarmCursorOrbitTwo {
+  from { transform: rotate(22deg) scaleX(1.35) translate3d(1%, -2%, 0); }
+  to { transform: rotate(-338deg) scaleX(1.35) translate3d(-2%, 1%, 0); }
+}
 
