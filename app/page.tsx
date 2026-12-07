@@ -5,6 +5,15 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 
+const siteBasePath =
+  typeof window !== "undefined" && window.location.pathname.startsWith("/YILEI")
+    ? "/YILEI"
+    : "";
+
+function siteAssetPath(path: string) {
+  return `${siteBasePath}${path}`;
+}
+
 type ProjectWork = {
   number: string;
   title: string;
@@ -539,7 +548,7 @@ export default function Home() {
                 <div className={`project-work-media${activeWork.image ? " has-image" : ""}`}>
                   {activeWork.image ? (
                     <Image
-                      src={activeWork.image}
+                      src={siteAssetPath(activeWork.image)}
                       alt={`${activeWork.subtitle ?? activeWork.title} 项目海报`}
                       width={1100}
                       height={1512}
@@ -629,7 +638,7 @@ export default function Home() {
             <div className="contact-qr-card">
               <div className="contact-qr-frame">
                 <Image
-                  src="/optimized/contact-wechat-qr.webp"
+                  src={siteAssetPath("/optimized/contact-wechat-qr.webp")}
                   alt="微信二维码"
                   width={128}
                   height={128}
