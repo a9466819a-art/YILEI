@@ -1,12 +1,7 @@
 'use client';
 
-const SwarmCursor = ({ className = '', style, children, ...rest }) => (
-  <div className={`swarm-cursor${className ? ` ${className}` : ''}`} style={style} {...rest}>
-    <span className="swarm-cursor-glow" aria-hidden="true" />
-    <span className="swarm-cursor-drift swarm-cursor-drift-one" aria-hidden="true" />
-    <span className="swarm-cursor-drift swarm-cursor-drift-two" aria-hidden="true" />
-    {children ? <div className="swarm-cursor-content">{children}</div> : null}
-  </div>
+const SwarmCursor = ({ className = '', style, ...rest }) => (
+  <div className={`swarm-cursor${className ? ` ${className}` : ''}`} style={style} {...rest} />
 );
 
 export default SwarmCursor;
