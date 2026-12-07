@@ -458,7 +458,10 @@ export default function Home() {
 
           <div className="data-row">
             <div><strong>6</strong><span>年剪辑经验</span></div>
-            <div><strong>3</strong><span>内容项目方向</span></div>
+            <div className="team-experience-stat">
+              <strong>全流程经验</strong>
+              <span>快速搭建团队框架</span>
+            </div>
             <div><strong>600<span className="small-unit">W+</span></strong><span>美金海外 AI 短剧月均消耗</span></div>
           </div>
         </div>
